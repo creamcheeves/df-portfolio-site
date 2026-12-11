@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Documentation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Project navigation">
+      <p class="project-name">Phlever</p>
+      <nav class="nav">
+        <a href="#overview">Overview</a>
+        <a href="#development">Development</a>
+        <a href="#technical">Technical</a>
+      </nav>
+      <a class="back-link" href="index.html">Back to portfolio</a>
+    </aside>
+
+    <main>
+      <h1>The Phlever</h1>
+
+      <section id="overview">
+        <h3> Overview</h3>
+
+        <p class="placeholder">The Phlever is a web-based application that examines a familiar sensor on your phone, the gyroscope, with an unusual way of interacting with it. Whereas the usual way to hold and rotate your phone is along the width behind it, this was designed with a lever-like motion in mind. Its intended use is to be grabbed from the top, using a surface to stabilize the bottom, and rotated from the ends rather than the middle.</p>
+        
+        <h3>Design Intentions</h3>
+        <p class="placeholder">The focus of the Phlever is to interact with arguably the most common everyday object in the world in a way that many people may have reasonably never used it. Simply grabbing the top of a phone feels uncommon in its own right, and the gyroscope sensors in the phone are significantly less utilized than the all-encompassing touchscreen. Phlever is a reminder that all of these facets of the phone exist, and they can be used however we'd like.</p>
+
+        <figure class="full-width">
+          <img src="images/phlever-screenshot.png" alt="Screenshot of the Phlever on a Google Pixel 8 Pro">
+          <figcaption>The Phlever in Google Chrome</figcaption>
+        </figure>
+
+        <a class="placeholder" href="https://creamcheeves.github.io/my-phone-sketch/" target="_blank">Try it yourself! - The Phlever</a>
+      </section>
+
+      <section id="development">
+        <h2>Development</h2>
+
+        <h3>Identity and Functionality</h3>
+        <p class="placeholder">Version 1 of the Phlever was an extremely basic input-to-output relationship using a dial-to-tone base provided. It wasn't until version 2 where it gained its identity, having a short tune that plays in tandem with some particle effects on screen. The audio and visuals were inspired with retro roots, using simple shapes and a style of music imitating chiptune. Furthermore, its rotation function changed from striking notes to altering the BPM of the tune.</p>
+
+        <h3>Content</h3>
+        <p class="placeholder">The next version introduced a shared server, allowing multiple people to use the program at once. Here, I added three roles that would interact with the experience:</p>
+
+        <div class="media-grid">
+          <figure>
+            <figcaption>The Conductor</figcaption>
+            <div class="media" role="img" aria-label="Development image placeholder">Control the BPM of the tune with your Phlever.</div>
+          </figure>
+          <figure>
+            <figcaption>The Ambience Director</figcaption>
+            <div class="media" role="img" aria-label="Development image placeholder">Control the volume of the "hum" with your Phlever.</div>
+          </figure>
+          <figure>
+            <figcaption>The Listener</figcaption>
+            <div class="media" role="img" aria-label="Development image placeholder">The default role; enjoy the show put on by the other two roles.</div>
+          </figure>
+        </div>
+
+        <p class="placeholder">Adding in multiple outputs gave much more variety in what the tune could output, even with only two total effective roles.</p>
+
+        <h3>Feel</h3>
+        <p>The last thing that I wanted to address was the listener role. As it stood, it was the most lackluster by far. I made two changes to interact with two different facets of design.</p>
+
+        <div class="media-grid-2">
+          <figure>
+            <figcaption>Intentional Design</figcaption>
+            <div class="media" role="img" aria-label="Development image placeholder">The listener can see the bars on the side of the screen move along with their rotation. This design choice was made to familiarize the listener with the rotation mechanics before they reach either of the other roles.</div>
+          </figure>
+          <figure>
+            <figcaption>Public Design</figcaption>
+            <div class="media" role="img" aria-label="Development image placeholder">The particles on the screen can be tapped to make them disappear. This design choice was made to appeal to the public's inherent attraction to tapping their screens to make the experience more palatable.</div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="technical">
+        <h2>Technical</h2>
+
+        <h3>Audio</h3>
+        <p class="placeholder">The audio is intended to be the main experience of the Phlever. As such, most of the effort was placed into learning about it and developing its tune. In the program, there are two arrays that contain the entire song: one that determines what note to play, and the other that determines the delay that follows that note. These arrays are iterated through using the same currentNote variable to keep them in sync.</p>
+        <p class="placeholder">The rotational input affects either a nextNote delay or the velocity of the background instrument. That means that the rotation of your Phlever speeds up or slows down the song, or amps up or tones down the ambient music.</p>
+
+        <figure class="full-width">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/Qdb6qOVjwtI"
+              title="Phlever audio video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </figure>
+
+        <h3>Particle Visuals</h3>
+        <p class="placeholder">The square particles get created on each beat of the song. They get launched higher up with a faster BPM. Over time, their opacity decreases until they fade and disappear. However, they can also be tapped to make them disappear quicker.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
